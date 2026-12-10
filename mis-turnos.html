@@ -7,7 +7,7 @@
   <title>Mis turnos · Pádel Residencial El Naranjal</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="pagina">
 
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
@@ -31,54 +31,57 @@
     </div>
   </header>
 
-  <main id="contenido" class="contenedor">
+  <div id="contenido" class="contenedor">
 
     <h1>Mis turnos</h1>
 
     <p>Consulta tus reservas de pistas de pádel.</p>
 
-    <table>
+    <div class="desplazable" role="region" aria-label="Tablas de mis reservas" tabindex="0">
 
-      <caption>Reservas de la vivienda 3.º D</caption>
-
-      <thead>
-        <tr>
-          <th scope="col">Fecha</th>
-          <th scope="col">Hora</th>
-          <th scope="col">Pista</th>
-          <th scope="col">Acción</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td>20/11/2026</td>
-          <td>09:00 – 10:15</td>
-          <td>Central</td>
-          <td>
-            <button class="boton boton--secundario" type="button">
-              Cancelar
-            </button>
-          </td>
-        </tr>
-
-        <tr>
-          <td>22/11/2026</td>
-          <td>18:00 – 19:15</td>
-          <td>Norte</td>
-          <td>
-            <button class="boton boton--secundario" type="button">
-              Cancelar
-            </button>
-          </td>
-        </tr>
-      </tbody>
-
-    </table>
+      <table>
+        <caption>Reservas de la vivienda 3.º D</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Hora</th>
+            <th scope="col">Pista</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>20/11/2026</td>
+            <td>09:00 – 10:15</td>
+            <td>Central</td>
+            <td>
+              <button class="boton boton--secundario" type="button">
+                Cancelar
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td>22/11/2026</td>
+            <td>18:00 – 19:15</td>
+            <td>Norte</td>
+            <td>
+              <button class="boton boton--secundario" type="button">
+                Cancelar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+    </div>
 
     <p>
       <a class="boton" href="index.html">Reservar otro turno</a>
     </p>
+
+    <br><br>
+    Tienes una incidencia que comunicar? <br>
+    <a href="incidencia.html" class="boton boton--secundario">Comunicar Incidencia</a>
 
   </main>
 

@@ -1,0 +1,21 @@
+// =============================================================
+// LAYOUT · REJILLA DE TURNOS
+// =============================================================
+
+@use "../abstracts" as *;
+
+@layer layout {
+  .turnos__lista {
+    display: grid;
+
+    // Crea tantas columnas como quepan en el espacio disponible.
+    // min(100%, 14rem) evita que una columna sea más ancha
+    // que el contenedor cuando el usuario amplía el texto.
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, 14rem), 1fr)
+    );
+    gap: var(--espacio-m);
+  }
+
+}

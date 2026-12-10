@@ -14,6 +14,8 @@
     --color-exito: light-dark(#047857, #6ee7b7);
     --color-exito-tenue: light-dark(#ecfdf5, #022c22);
     --color-foco: light-dark(#855a00, #d4a64c);
+    --color-peligro: light-dark(#b91c1c, #f87171);
+    --color-sobre-peligro: light-dark(#fff, #0f172a);
     --paso-menos-1: clamp(0.8333rem, 0.8111rem + 0.099vw, 0.9rem);
     --paso-0: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem);
     --paso-1: clamp(1.2rem, 1.1312rem + 0.306vw, 1.4063rem);
@@ -225,7 +227,7 @@
     padding: var(--espacio-xs);
     background-color: var(--color-superficie);
     color: var(--color-texto);
-    z-index: 10;
+    z-index: 30;
   }
   .salto:focus {
     transform: translateY(0);
@@ -248,11 +250,22 @@
     font-weight: 700;
     text-decoration: none;
   }
-  .menu__lista {
+  .menu {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 20;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-s);
     align-items: center;
+    min-block-size: var(--altura-menu);
+    border-block-start: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+  }
+  .menu__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -260,10 +273,13 @@
   .menu__enlace {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
-    display: inline-flex;
+    display: flex;
+    width: 100%;
     align-items: center;
-    padding-inline: var(--espacio-xs);
+    justify-content: center;
+    padding-inline: var(--espacio-2xs);
     color: var(--color-texto);
+    text-align: center;
     text-decoration: none;
   }
   .menu__enlace[aria-current=page] {
@@ -273,6 +289,26 @@
   .menu__enlace:hover {
     color: var(--color-acento);
     text-decoration: underline;
+  }
+  @media (min-width: 48em) {
+    .menu {
+      position: static;
+      min-block-size: 0;
+      border-block-start: 0;
+      background-color: transparent;
+    }
+    .menu__lista {
+      display: flex;
+      flex-wrap: wrap;
+      width: auto;
+      gap: var(--espacio-s);
+      align-items: center;
+    }
+    .menu__enlace {
+      width: auto;
+      display: inline-flex;
+      padding-inline: var(--espacio-xs);
+    }
   }
 }
 @layer layout {
@@ -294,6 +330,7 @@
     color: var(--color-texto-suave);
     font-style: normal;
     line-height: var(--interlineado-texto);
+    overflow-wrap: anywhere;
   }
   .pie__enlaces {
     display: flex;
@@ -316,6 +353,118 @@
     border-radius: var(--radio-tarjeta);
     background-color: var(--color-fondo);
     color: var(--color-texto-suave);
+  }
+}
+@layer layout {
+  .pagina {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    padding-block-end: var(--altura-menu);
+  }
+  @media (min-width: 48em) {
+    .pagina {
+      padding-block-end: 0;
+    }
+  }
+}
+@layer layout {
+  .desplazable {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+}
+@layer layout {
+  .reserva {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-l);
+    align-content: start;
+  }
+  .reserva__titulo {
+    grid-column: 1/-1;
+  }
+  .reserva__resumen {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .reserva__formulario {
+    grid-column: 1;
+    grid-row: 3;
+    min-inline-size: 0;
+  }
+  @media (min-width: 64em) {
+    .reserva {
+      grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+    }
+    .reserva__titulo {
+      grid-column: 1/-1;
+    }
+    .reserva__resumen {
+      grid-column: 2;
+      grid-row: 2;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+    .reserva__formulario {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+}
+@layer layout {
+  .turnos__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--espacio-m);
+  }
+}
+@layer layout {
+  .lectura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-l);
+  }
+  .lectura__titulo {
+    grid-column: 1/-1;
+  }
+  .lectura__indice {
+    grid-column: 1;
+    grid-row: 2;
+    min-inline-size: 0;
+  }
+  .lectura__cuerpo {
+    grid-column: 1;
+    grid-row: 3;
+    min-inline-size: 0;
+  }
+  @media (min-width: 64em) {
+    .lectura {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      align-items: start;
+    }
+    .lectura__titulo {
+      grid-column: 1/-1;
+    }
+    .lectura__indice {
+      grid-column: 1;
+      grid-row: 2;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+    .lectura__cuerpo {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+  @media (min-width: 90em) {
+    .lectura {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
   }
 }
 @layer components {
@@ -550,6 +699,47 @@
     float: inline-start;
     margin-inline-end: var(--espacio-2xs);
     font-weight: 700;
+  }
+}
+@layer components {
+  .boton {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    display: inline-flex;
+    gap: var(--espacio-2xs);
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--espacio-xs);
+    padding-inline: var(--espacio-m);
+    border: 2px solid transparent;
+    border-radius: var(--radio-control);
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .boton:hover {
+    background-color: var(--color-acento-hover);
+  }
+  .boton:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  .boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .boton--bloque {
+    inline-size: 100%;
+  }
+  .boton--peligro {
+    background-color: var(--color-peligro);
+    color: var(--color-sobre-peligro);
+  }
+  .boton--peligro:hover {
+    background-color: var(--color-peligro-hover);
   }
 }
 @layer utilities {

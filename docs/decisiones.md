@@ -66,3 +66,35 @@ Se ha elegido trabajar con VS Code y Sass porque permite centralizar los valores
 Se descarta Figma y Penpot para este proyecto porque se ha decidido trabajar directamente sobre la guía de estilo en código.
 
 Se descarta Bootstrap y Tailwind porque se busca mantener el control sobre los componentes, los tokens y la cascada CSS sin depender de un framework externo.
+
+
+## 6. Decisiones por dispositivo (Fase 3)
+
+### Navegación adaptable
+
+Se ha elegido colocar el menú de navegación en la parte inferior en dispositivos móviles porque resulta más accesible para el pulgar y facilita la navegación con una sola mano.
+
+En escritorio, el menú vuelve a su posición habitual en la cabecera, aprovechando el espacio horizontal disponible.
+
+Se mantiene un único elemento `<nav>` en el HTML y se modifica su posición mediante CSS.
+
+Respecto al orden del foco, se conserva el orden lógico del DOM. Aunque visualmente el menú aparezca abajo en móvil, el teclado sigue encontrándolo después de la marca de la cabecera. Se considera aceptable porque se mantiene un orden de navegación coherente.
+
+### Distribución de Confirmar reserva
+
+En dispositivos móviles, el resumen del turno aparece antes del formulario porque permite consultar los datos de la reserva antes de introducir información.
+
+En escritorio, el formulario ocupa la columna izquierda y el resumen se coloca a la derecha. Se utiliza `position: sticky` para mantener visible la información del turno mientras se rellena el formulario.
+
+### Rejilla de turnos
+
+La rejilla de turnos no necesita breakpoints porque utiliza CSS Grid con `auto-fill` y `minmax()`.
+
+Las columnas se generan automáticamente según el espacio disponible, evitando tener que definir un número de columnas diferente para cada dispositivo.
+
+### Alternativa descartada
+
+Se ha descartado utilizar un menú desplegable tipo hamburguesa en dispositivos móviles.
+
+Se ha preferido una barra inferior con los tres enlaces principales siempre visibles, ya que reduce las interacciones necesarias para navegar y permite acceder directamente a las secciones principales del portal.
+

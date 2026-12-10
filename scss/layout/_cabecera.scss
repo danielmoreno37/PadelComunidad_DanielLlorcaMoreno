@@ -1,3 +1,6 @@
+// =============================================================
+// LAYOUT · CABECERA Y NAVEGACIÓN ADAPTABLE
+// =============================================================
 
 @use "../abstracts" as *;
 
@@ -10,7 +13,7 @@
     padding: var(--espacio-xs);
     background-color: var(--color-superficie);
     color: var(--color-texto);
-    z-index: 10;
+    z-index: 30;
 
     &:focus {
       transform: translateY(0);
@@ -38,11 +41,27 @@
     text-decoration: none;
   }
 
-  .menu__lista {
+  // -----------------------------------------------------------
+  // MÓVIL: MENÚ FIJO EN LA PARTE INFERIOR
+  // -----------------------------------------------------------
+
+  .menu {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 20;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio-s);
     align-items: center;
+    min-block-size: var(--altura-menu);
+    border-block-start: 1px solid var(--color-borde);
+    background-color: var(--color-superficie);
+  }
+
+  .menu__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -51,10 +70,13 @@
   .menu__enlace {
     @include objetivo-tactil;
 
-    display: inline-flex;
+    display: flex;
+    width: 100%;
     align-items: center;
-    padding-inline: var(--espacio-xs);
+    justify-content: center;
+    padding-inline: var(--espacio-2xs);
     color: var(--color-texto);
+    text-align: center;
     text-decoration: none;
 
     &[aria-current="page"] {
@@ -67,4 +89,33 @@
       text-decoration: underline;
     }
   }
+
+  // -----------------------------------------------------------
+  // DESDE MD: MENÚ NORMAL EN LA CABECERA
+  // -----------------------------------------------------------
+
+  @include desde("md") {
+    .menu {
+      position: static;
+      min-block-size: 0;
+      border-block-start: 0;
+      background-color: transparent;
+    }
+
+    .menu__lista {
+      display: flex;
+      flex-wrap: wrap;
+      width: auto;
+      gap: var(--espacio-s);
+      align-items: center;
+    }
+
+    .menu__enlace {
+      width: auto;
+      display: inline-flex;
+      padding-inline: var(--espacio-xs);
+    }
+
+  }
+
 }

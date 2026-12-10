@@ -7,7 +7,7 @@
   <title>[Nombre de la página] · Pádel Residencial El Naranjal</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="pagina">
 
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
@@ -34,25 +34,26 @@
 
     <article class="lectura">
 
-      <h1>[Título del documento]</h1>
+      <h1 class="lectura__titulo">[Título del documento]</h1>
 
-      <nav aria-label="Índice del documento">
+      <nav class="lectura__indice" aria-label="Índice del documento">
         <ol>
           <li>  <a href="#apartado-1">[Nombre del apartado 1]</a> </li>
           <li>  <a href="#apartado-2">[Nombre del apartado 2]</a> </li>
         </ol>
       </nav>
 
-      <section aria-labelledby="apartado-1">
-        <h2 id="apartado-1">[Nombre del apartado 1]</h2>
-        <p class="hueco">[Texto largo]</p>
-      </section>
+      <div class="lectura__cuerpo">
+        <section aria-labelledby="apartado-1">
+          <h2 id="apartado-1">[Nombre del apartado 1]</h2>
+          <p class="hueco">[Texto largo]</p>
+        </section>
 
-      <section aria-labelledby="apartado-2">
-        <h2 id="apartado-2">[Nombre del apartado 2]</h2>
-        <p class="hueco">[Texto largo]</p>
-      </section>
-
+        <section aria-labelledby="apartado-2">
+          <h2 id="apartado-2">[Nombre del apartado 2]</h2>
+          <p class="hueco">[Texto largo]</p>
+        </section>
+      </div>
     </article>
 
   </main>

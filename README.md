@@ -55,3 +55,30 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+
+---
+
+## Mediciones de <main>
+
+Se han realizado mediciones de la superficie visible de `<main>`
+en dos páginas representativas del proyecto y tres tamaños de pantalla.
+
+| Página | Viewport | Porcentaje | Captura |
+|---|---|---:|---|
+| Turnos | 390 × 844 | PENDIENTE | [Ver captura](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | PENDIENTE | [Ver captura](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | PENDIENTE | [Ver captura](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | PENDIENTE | [Ver captura](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | PENDIENTE | [Ver captura](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | PENDIENTE | [Ver captura](docs/medidas/reserva-1440.png) |
+
+### Nota sobre la barra inferior
+
+En móvil, la barra de navegación es fija y puede ocupar parte
+del espacio que el cálculo considera visible para `<main>`.
+
+Por tanto, para obtener la superficie realmente visible hay que
+descontar el área ocupada por la barra inferior.
+
+La medición corregida se calcula restando la altura de la barra
+al alto visible de `<main>` antes de calcular el porcentaje.

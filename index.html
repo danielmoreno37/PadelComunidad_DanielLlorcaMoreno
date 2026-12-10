@@ -7,7 +7,7 @@
   <title>Turnos · Pádel Residencial El Naranjal</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="pagina">
 
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
@@ -60,29 +60,32 @@
         </label>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="turnos">
         <legend>Selecciona un turno de 75 minutos</legend>
 
-        <label class="turno">
-          <input class="turno__control" type="radio"
-                 name="turno" value="09:00-10:15" required>
-          <span class="turno__hora">09:00 – 10:15</span>
-          <span class="turno__estado">Disponible</span>
-        </label>
+        <div class="turnos__lista">
 
-        <label class="turno">
-          <input class="turno__control" type="radio"
-                 name="turno" value="10:15-11:30" disabled>
-          <span class="turno__hora">10:15 – 11:30</span>
-          <span class="turno__estado">Ocupado</span>
-        </label>
+          <label class="turno">
+            <input class="turno__control" type="radio"
+                  name="turno" value="09:00-10:15" required>
+            <span class="turno__hora">09:00 – 10:15</span>
+            <span class="turno__estado">Disponible</span>
+          </label>
 
-        <label class="turno">
-          <input class="turno__control" type="radio"
-                 name="turno" value="18:00-19:15">
-          <span class="turno__hora">18:00 – 19:15</span>
-          <span class="turno__estado">Disponible</span>
-        </label>
+          <label class="turno">
+            <input class="turno__control" type="radio"
+                  name="turno" value="10:15-11:30" disabled>
+            <span class="turno__hora">10:15 – 11:30</span>
+            <span class="turno__estado">Ocupado</span>
+          </label>
+
+          <label class="turno">
+            <input class="turno__control" type="radio"
+                  name="turno" value="18:00-19:15">
+            <span class="turno__hora">18:00 – 19:15</span>
+            <span class="turno__estado">Disponible</span>
+          </label>
+        </div>
 
       </fieldset>
 
@@ -91,8 +94,12 @@
       </button>
 
     </form>
-
+    <br><br>
+    Tienes una incidencia que comunicar? <br>
+    <a href="incidencia.html" class="boton boton--secundario">Comunicar Incidencia</a>
   </main>
+
+
 
   <footer class="pie">
     <div class="pie__interior contenedor">

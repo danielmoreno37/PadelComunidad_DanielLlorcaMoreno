@@ -1,0 +1,70 @@
+// =============================================================
+// LAYOUT · PÁGINAS DE LECTURA
+// =============================================================
+
+@use "../abstracts" as *;
+
+@layer layout {
+  .lectura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-l);
+  }
+
+  .lectura__titulo {
+    grid-column: 1 / -1;
+  }
+
+  .lectura__indice {
+    grid-column: 1;
+    grid-row: 2;
+    min-inline-size: 0;
+  }
+
+  .lectura__cuerpo {
+    grid-column: 1;
+    grid-row: 3;
+    min-inline-size: 0;
+  }
+
+  // -----------------------------------------------------------
+  // LG: ÍNDICE LATERAL
+  // -----------------------------------------------------------
+
+  @include desde("lg") {
+    .lectura {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .lectura__titulo {
+      grid-column: 1 / -1;
+    }
+
+    .lectura__indice {
+      grid-column: 1;
+      grid-row: 2;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+
+    .lectura__cuerpo {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+  }
+
+  // -----------------------------------------------------------
+  // XL: MÁS ESPACIO PARA EL ÍNDICE
+  // -----------------------------------------------------------
+
+  @include desde("xl") {
+    .lectura {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+
+  }
+
+}

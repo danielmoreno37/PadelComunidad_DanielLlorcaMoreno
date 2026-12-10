@@ -1,0 +1,32 @@
+// =============================================================
+// LAYOUT · REJILLA PRINCIPAL DE LA PÁGINA
+// =============================================================
+
+@use "../abstracts" as *;
+
+@layer layout {
+  .pagina {
+    display: grid;
+
+    // Tres filas: cabecera, contenido y pie.
+    // La fila central ocupa todo el espacio sobrante.
+    grid-template-rows: auto 1fr auto;
+
+    // La página nunca será más baja que la ventana.
+    min-block-size: 100dvh;
+
+    // Altura de la futura barra inferior:
+    // 2,75rem de objetivo táctil + relleno superior e inferior.
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+
+    // Evita que la barra inferior tape el contenido del pie.
+    padding-block-end: var(--altura-menu);
+
+    @include desde("md") {
+      // En escritorio ya no necesitamos reservar espacio.
+      padding-block-end: 0;
+    }
+
+  }
+
+}

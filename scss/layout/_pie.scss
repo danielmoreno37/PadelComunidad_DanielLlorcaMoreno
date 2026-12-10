@@ -22,6 +22,9 @@
     color: var(--color-texto-suave);
     font-style: normal;
     line-height: var(--interlineado-texto);
+
+    // Permite partir correos y direcciones demasiado largos.
+    overflow-wrap: anywhere;
   }
 
   .pie__enlaces {
